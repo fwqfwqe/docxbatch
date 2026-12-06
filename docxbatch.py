@@ -27,7 +27,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 # ---------------------------------------------------------------- 收款 / 激活
 PAY_ADDRESS = "0x4e517b847fb80986e656e32527eebc5fb73daf6b"
@@ -136,26 +136,61 @@ def iter_xlsx(path):
         yield p
 
 
-def docx_paragraphs(doc):
-    """遍历正文、表格、页眉页脚中的所有段落。"""
-    for para in doc.paragraphs:
+def _iter_container(container, depth=0):
+    """递归遍历一个容器（body / 单元格 / 页眉页脚）里的全部段落。
+
+    表格可以任意层嵌套：版式页脚常把页码格和图例格做成嵌套表，
+    只下探一层的实现会漏掉内层所有段落。
+    """
+    for para in container.paragraphs:
         yield para
-    for tbl in doc.tables:
+    for tbl in container.tables:
         for row in tbl.rows:
             for cell in row.cells:
-                for para in cell.paragraphs:
-                    yield para
+                yield from _iter_container(cell, depth + 1)
+
+
+def docx_paragraphs(doc):
+    """遍历正文、表格（含任意层嵌套）、页眉页脚中的所有段落。
+
+    默认按 <w:tc> 去重：合并单元格在 row.cells 里会按跨列数重复出现，
+    不去重会让 text 重复输出、replace 把命中数报成倍数、mailmerge 重复填充。
+    """
+    yield from docx_paragraphs_dedup(doc)
+
+
+def _iter_container_dedup(container):
+    """同 _iter_container，但按 <w:tc> 去重（合并单元格只算一次）。
+
+    键必须是 lxml 元素本身而不是 id()：纵向合并的单元格在 python-docx 里
+    会为每一行生成新的 _Cell 包装对象，但它们共享同一个 <w:tc> 元素，
+    id() 会把这些包装对象当成不同单元格，从而漏掉整列。
+    """
+    seen = set()
+
+    def walk(c):
+        for para in c.paragraphs:
+            yield para
+        for tbl in c.tables:
+            for row in tbl.rows:
+                for cell in row.cells:
+                    tc = cell._tc
+                    if tc in seen:
+                        continue
+                    seen.add(tc)
+                    yield from walk(cell)
+
+    yield from walk(container)
+
+
+def docx_paragraphs_dedup(doc):
+    """去重版遍历：正文 + 页眉页脚，合并单元格不重复。"""
+    yield from _iter_container_dedup(doc)
     for sec in doc.sections:
         for part in (sec.header, sec.footer, sec.first_page_header, sec.first_page_footer):
             if part is None:
                 continue
-            for para in part.paragraphs:
-                yield para
-            for tbl in part.tables:
-                for row in tbl.rows:
-                    for cell in row.cells:
-                        for para in cell.paragraphs:
-                            yield para
+            yield from _iter_container_dedup(part)
 
 
 # 只含这些子元素的 <w:r> 允许被清空/改写。

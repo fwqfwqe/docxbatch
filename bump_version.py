@@ -1,32 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 docxbatch 版本号从 1.0.0 提到 1.1.0（修引用丢失缺陷）。"""
+"""把 docxbatch 版本号提到 1.2.0（修嵌套表格遍历 + 合并单元格去重）。"""
 import io
 import pathlib
-import re
 import sys
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
 ROOT = pathlib.Path(__file__).resolve().parent
-EDITS = [
-    ("docxbatch.py", 'VERSION = "1.0.0"', 'VERSION = "1.1.0"'),
-    ("pyproject.toml", 'version = "1.0.0"', 'version = "1.1.0"'),
-]
+OLD, NEW = "1.1.0", "1.2.0"
 
-for fname, old, new in EDITS:
+for fname in ("docxbatch.py", "pyproject.toml"):
     p = ROOT / fname
     t = p.read_text(encoding="utf-8")
-    if new in t:
-        print(f"{fname}: already bumped")
+    if f'"{NEW}"' in t or f"version = \"{NEW}\"" in t:
+        print(f"{fname}: already at {NEW}")
         continue
-    if old not in t:
-        sys.exit(f"[!] {fname}: pattern {old!r} not found")
-    p.write_text(t.replace(old, new, 1), encoding="utf-8", newline="")
-    print(f"{fname}: {old} -> {new}")
+    if OLD not in t:
+        sys.exit(f"[!] {fname}: version {OLD} not found")
+    p.write_text(t.replace(OLD, NEW, 1), encoding="utf-8", newline="")
+    print(f"{fname}: {OLD} -> {NEW}")
 
 sys.path.insert(0, str(ROOT))
 import docxbatch  # noqa: E402
 print(f"runtime VERSION = {docxbatch.VERSION}")
-assert docxbatch.VERSION == "1.1.0"
+assert docxbatch.VERSION == NEW
 print("[OK] version bumped")

@@ -76,6 +76,15 @@ The tool queries public RPC nodes for `eth_getTransactionByHash` and verifies th
 
 **Why UTF-8-BOM for CSV?** Plain UTF-8 CSV opens as mojibake in Excel on Windows. The BOM makes Excel detect UTF-8 while `utf-8-sig` readers still parse it fine.
 
+**Why does my `run.text.replace()` do nothing?** Because Word split the phrase across runs. docxbatch joins the run text before replacing, so it matches across formatting boundaries. Runnable side-by-side demo: [python-docx-replace-across-runs.md](https://gist.github.com/fwqfwqe/71b8238d1bd6e144783eefdabca7abaa)
+
+## Cheat sheets and deep dives
+
+- [Command cheat sheet](https://gist.github.com/fwqfwqe/0136a0e83800191f0b80edb4e47835c5) — every command, flag and exit code on one page
+- [Find/replace across split runs](https://gist.github.com/fwqfwqe/71b8238d1bd6e144783eefdabca7abaa) — with a runnable comparison script
+- [CSV mojibake in Excel](https://gist.github.com/fwqfwqe/19c37277e8b1e25066028a2d0679b40b) — with a byte-level comparison script
+- [Single-file source gist](https://gist.github.com/fwqfwqe/2ed058ae386057a8491d55c5fc627a7c) — `curl` it and run it
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

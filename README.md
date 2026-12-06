@@ -82,6 +82,17 @@ CSV 无格式、体积小、可 diff、可直接喂给数据库或脚本。导�
 **Q：会联网吗？**
 只有 `--activate` 会联网（查链上交易）。其余命令纯本地，不发任何请求。
 
+**Q：为什么我的 `run.text.replace()` 换不掉文字？**
+因为 Word 把一句话按格式拆成了多个 run。docxbatch 先合并段落内所有 run 的文本再替换，所以跨格式片段也能换。
+可运行的对照 demo：[python-docx-replace-across-runs.md](https://gist.github.com/fwqfwqe/71b8238d1bd6e144783eefdabca7abaa)
+
+## 速查与专题
+
+- [命令速查表](https://gist.github.com/fwqfwqe/0136a0e83800191f0b80edb4e47835c5) —— 全部命令、flag、退出码一页看完
+- [跨 run 替换专题](https://gist.github.com/fwqfwqe/71b8238d1bd6e144783eefdabca7abaa) —— 含可运行对照脚本
+- [CSV 中文乱码专题](https://gist.github.com/fwqfwqe/19c37277e8b1e25066028a2d0679b40b) —— 含字节级对照脚本
+- [单文件源码 gist](https://gist.github.com/fwqfwqe/2ed058ae386057a8491d55c5fc627a7c) —— 直接 `curl` 下载即可用
+
 ## License
 
 MIT，见 [LICENSE](LICENSE)。

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docxbatch"
-version = "1.0.0"
+version = "1.1.0"
 description = "Batch process Word (.docx) and Excel (.xlsx) files from the command line: merge, split, find/replace, extract text, export CSV, mail merge."
 readme = "README.md"
 requires-python = ">=3.8"

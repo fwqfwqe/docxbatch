@@ -27,7 +27,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 # ---------------------------------------------------------------- 收款 / 激活
 PAY_ADDRESS = "0x4e517b847fb80986e656e32527eebc5fb73daf6b"
@@ -158,18 +158,52 @@ def docx_paragraphs(doc):
                             yield para
 
 
+# 只含这些子元素的 <w:r> 允许被清空/改写。
+# 反过来，含有其它子元素（w:commentReference / w:footnoteReference / w:fldChar /
+# w:drawing / w:br ...）的 run 一旦 run.text = "" 就会被 python-docx 的
+# clear_content() 整颗掏空，导致批注、脚注、域代码、图片永久丢失。
+_TEXT_ONLY = frozenset({"rPr", "t"})
+
+
+def _is_text_only_run(run):
+    """True 表示这个 run 只有格式和文字，可以安全改写。"""
+    for child in run._r.iterchildren():
+        if child.tag.split("}")[-1] not in _TEXT_ONLY:
+            return False
+    return True
+
+
 def replace_in_para(para, find, to):
-    """跨 run 的查找替换：合并 run 文本后替换，再写回第一个 run。"""
-    if find not in "".join(r.text for r in para.runs):
+    """跨 run 的查找替换，且不破坏批注/脚注/域代码/图片。
+
+    做法：只把「纯文本 run」视作可写区域。
+      1. 收集所有纯文本 run，拼接它们的文字；
+      2. 在拼接结果上做替换（这样被格式切碎的短语照样能匹配）；
+      3. 把结果写回第一个纯文本 run，其余纯文本 run 清空；
+      4. 含非文本子元素的 run 原样保留，不参与拼接、不被清空。
+
+    这样最多丢失「纯文本 run 之间的格式差异」，不会丢任何结构化内容。
+    """
+    runs = para.runs
+    if not runs:
         return 0
-    full = "".join(r.text for r in para.runs)
+    writable = [r for r in runs if _is_text_only_run(r)]
+    if not writable:
+        return 0
+
+    full = "".join(r.text for r in writable)
+    if find not in full:
+        return 0
     new = full.replace(find, to)
     n = full.count(find)
-    if not para.runs:
-        return 0
-    para.runs[0].text = new
-    for r in para.runs[1:]:
-        r.text = ""
+
+    first = True
+    for r in writable:
+        if first:
+            r.text = new
+            first = False
+        else:
+            r.text = ""
     return n
 
 

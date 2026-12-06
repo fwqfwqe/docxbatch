@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fwqfwqe.github.io/docxbatch/sitemap.xml

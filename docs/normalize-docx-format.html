@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>批量统一 Word 字体字号行距 | docxbatch</title>
+<meta name="description" content="救回格式混乱的文档：一次设定字体、字号、行距，全目录生效。">
+<meta name="keywords" content="word统一格式,批量修改字体,docx字体设置,word批量调整行距,python docx font">
+<link rel="canonical" href="https://fwqfwqe.github.io/docxbatch/normalize-docx-format.html">
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--fg:#e6e9ef;--dim:#9aa4b2;--acc:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:44px 22px 80px}
+h1{font-size:32px;line-height:1.25;margin:0 0 10px}
+.lead{color:var(--dim);font-size:17px;margin:0 0 26px}
+h2{font-size:21px;margin:38px 0 10px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px;overflow-x:auto;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#cfd6e4}
+code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:#1e2330;padding:2px 6px;border-radius:5px;color:#bcd2ff}
+.cta{margin:30px 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+ul{padding-left:20px;color:var(--dim)}li{margin:5px 0}
+nav{margin:0 0 28px;font-size:14px;color:var(--dim)}
+nav a{color:var(--acc);text-decoration:none;margin-right:14px}
+.addr{font:13px ui-monospace,Menlo,Consolas,monospace;background:#11141b;border:1px solid var(--line);border-radius:7px;padding:9px 11px;word-break:break-all;margin:8px 0}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="./">← docxbatch 首页</a><a href="merge-docx.html">如何合并多个 Word 文档</a><a href="split-docx-by-heading.html">按一级标题拆分 Word 文档</a><a href="batch-find-replace-word.html">Word 批量查找替换</a><a href="extract-text-from-docx.html">从 Word 提取纯文本</a><a href="xlsx-to-csv.html">Excel 转 CSV</a><a href="mail-merge-word-excel.html">Excel 数据套打 Word 模板</a></nav>
+<h1>批量统一 Word 格式</h1>
+<p class="lead">救回格式混乱的文档：一次设定字体、字号、行距，全目录生效。</p>
+<p>多人协作的文档往往字体字号各不相同，交上去之前要统一。逐个文件手工改不现实。</p>
+<h2>统一字体和字号</h2>
+<p>同时设置西文字体和中文（eastAsia）字体，避免中文字体不生效。</p>
+<pre><code>python docxbatch.py normalize ./docs --font &quot;宋体&quot; --size 12</code></pre>
+<h2>加行距</h2>
+<p>行距可以一起设。</p>
+<pre><code>python docxbatch.py normalize ./docs --font &quot;宋体&quot; --size 12 --line-spacing 1.5</code></pre>
+<h2>输出到新目录</h2>
+<p>带 -o 保留原文件。</p>
+<pre><code>python docxbatch.py normalize ./docs --font &quot;宋体&quot; --size 12 -o ./fixed</code></pre>
+
+<div class="cta"><a class="btn" href="https://github.com/fwqfwqe/docxbatch">下载 docxbatch（开源免费）</a></div>
+<h2>Pro 进阶命令</h2>
+<p>mailmerge / xlsxmerge / normalize 三个命令是一次性买断，无订阅无账号：</p>
+<div class="addr">0x4e517b847fb80986e656e32527eebc5fb73daf6b</div>
+<div class="addr">bc1q7uwx84uf474j8qfg7p77k6jpxyh05a5jng6vqy</div>
+<p>付款后执行 <code>python docxbatch.py --activate &lt;交易哈希&gt;</code>，工具直接查链上记录验证。</p>
+<h2>相关关键词</h2>
+<ul><li>word统一格式</li><li>批量修改字体</li><li>docx字体设置</li><li>word批量调整行距</li><li>python docx font</li></ul>
+<footer>
+<a href="./">docxbatch 首页</a> · <a href="https://github.com/fwqfwqe/docxbatch">GitHub 源码</a> · MIT License
+</footer>
+</div>
+</body>
+</html>

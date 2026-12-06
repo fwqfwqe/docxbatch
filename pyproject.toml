@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docxbatch"
+version = "1.0.0"
+description = "Batch process Word (.docx) and Excel (.xlsx) files from the command line: merge, split, find/replace, extract text, export CSV, mail merge."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "docxbatch contributors" }]
+keywords = ["docx", "xlsx", "word", "excel", "batch", "cli", "office", "automation", "mail-merge"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Office Suites",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+]
+
+[project.urls]
+Homepage = "https://fwqfwqe.github.io/docxbatch/"
+Source = "https://github.com/fwqfwqe/docxbatch"
+Issues = "https://github.com/fwqfwqe/docxbatch/issues"
+
+[project.scripts]
+docxbatch = "docxbatch:main"
+
+[tool.setuptools]
+py-modules = ["docxbatch"]

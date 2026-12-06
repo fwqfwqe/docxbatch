@@ -18,7 +18,15 @@ pip install python-docx openpyxl
 python docxbatch.py --status
 ```
 
+或者直接从 GitHub 装成全局命令（带 `docxbatch` 入口）：
+
+```bash
+pip install git+https://github.com/fwqfwqe/docxbatch.git
+docxbatch --status
+```
+
 Python 3.8+。Windows / macOS / Linux 通用。
+英文文档见 [README.en.md](README.en.md)。
 
 ## 免费命令
 

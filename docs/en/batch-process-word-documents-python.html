@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batch Process Word Documents With Python (No Code) | docxbatch</title>
+<meta name="description" content="python-docx is great, but every new task means another script. docxbatch wraps the common jobs as subcommands.">
+<meta name="keywords" content="batch process word documents,python-docx batch,docx command line tool,office automation python cli,automate word documents">
+<link rel="canonical" href="https://fwqfwqe.github.io/docxbatch/en/batch-process-word-documents-python.html">
+<link rel="alternate" hreflang="zh-CN" href="https://fwqfwqe.github.io/docxbatch/">
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--fg:#e6e9ef;--dim:#9aa4b2;--acc:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:44px 22px 80px}
+h1{font-size:32px;line-height:1.25;margin:0 0 10px}
+.lead{color:var(--dim);font-size:17px;margin:0 0 26px}
+h2{font-size:21px;margin:38px 0 10px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px;overflow-x:auto;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#cfd6e4}
+code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:#1e2330;padding:2px 6px;border-radius:5px;color:#bcd2ff}
+pre code{background:none;padding:0;color:inherit}
+.cta{margin:30px 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+ul{padding-left:20px;color:var(--dim)}li{margin:5px 0}
+nav{margin:0 0 28px;font-size:14px;color:var(--dim)}
+nav a{color:var(--acc);text-decoration:none;margin-right:14px}
+.addr{font:13px ui-monospace,Menlo,Consolas,monospace;background:#11141b;border:1px solid var(--line);border-radius:7px;padding:9px 11px;word-break:break-all;margin:8px 0}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+a{color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="../">← docxbatch home</a><a href="merge-docx-command-line.html">Merge multiple Word document</a><a href="split-docx-by-heading.html">Split a .docx</a><a href="find-replace-docx-cross-run.html">Find and replace in .docx (e</a><a href="extract-text-from-docx.html">Extract plain text</a><a href="xlsx-to-csv-utf8-bom.html">Export .xlsx to CSV without </a><a href="mail-merge-word-excel-python.html">Mail merge Word templates</a></nav>
+<h1>Batch process Word documents with Python — without writing code</h1>
+<p class="lead">python-docx is great, but every new task means another script. docxbatch wraps the common jobs as subcommands.</p>
+<p>You end up rewriting the same boilerplate: loop the folder, skip temp files, open, transform, save. docxbatch already does all of it, and every command accepts a directory.</p>
+<h2>Install</h2>
+<p>Two dependencies, no build step.</p>
+<pre><code>pip install python-docx openpyxl</code></pre>
+<h2>Or install the CLI entry point</h2>
+<p>Adds a global docxbatch command.</p>
+<pre><code>pip install git+https://github.com/fwqfwqe/docxbatch.git
+docxbatch --status</code></pre>
+<h2>All commands</h2>
+<p>Five free, three Pro.</p>
+<pre><code>docxbatch --help</code></pre>
+<h2>Directories just work</h2>
+<p>No manual loops.</p>
+<pre><code>docxbatch replace ./docs --find old --to new -o ./out</code></pre>
+
+<div class="cta"><a class="btn" href="https://github.com/fwqfwqe/docxbatch">Get docxbatch — free &amp; open source</a></div>
+<h2>Pro commands</h2>
+<p>mailmerge, xlsxmerge and normalize are a one-time purchase. No subscription, no account:</p>
+<div class="addr">0x4e517b847fb80986e656e32527eebc5fb73daf6b</div>
+<div class="addr">bc1q7uwx84uf474j8qfg7p77k6jpxyh05a5jng6vqy</div>
+<p>After paying, run <code>docxbatch --activate &lt;tx-hash&gt;</code>. The tool verifies the transaction on-chain.</p>
+<h2>Related searches</h2>
+<ul><li>batch process word documents</li><li>python-docx batch</li><li>docx command line tool</li><li>office automation python cli</li><li>automate word documents</li></ul>
+<footer><a href="../">docxbatch home</a> · <a href="https://github.com/fwqfwqe/docxbatch">Source on GitHub</a> · MIT License</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>docxbatch — Batch Process Word and Excel Files from the Command Line</title>
+<meta name="description" content="A single-file cross-platform CLI for batch processing .docx and .xlsx: merge, split by heading, find/replace across runs, extract text, export CSV, mail merge.">
+<link rel="canonical" href="https://fwqfwqe.github.io/docxbatch/en/">
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--fg:#e6e9ef;--dim:#9aa4b2;--acc:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:44px 22px 80px}
+h1{font-size:32px;line-height:1.25;margin:0 0 10px}
+.lead{color:var(--dim);font-size:17px;margin:0 0 26px}
+h2{font-size:21px;margin:38px 0 10px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px;overflow-x:auto;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#cfd6e4}
+code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:#1e2330;padding:2px 6px;border-radius:5px;color:#bcd2ff}
+pre code{background:none;padding:0;color:inherit}
+.cta{margin:30px 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+ul{padding-left:20px;color:var(--dim)}li{margin:5px 0}
+nav{margin:0 0 28px;font-size:14px;color:var(--dim)}
+nav a{color:var(--acc);text-decoration:none;margin-right:14px}
+.addr{font:13px ui-monospace,Menlo,Consolas,monospace;background:#11141b;border:1px solid var(--line);border-radius:7px;padding:9px 11px;word-break:break-all;margin:8px 0}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+a{color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>docxbatch</h1>
+<p class="lead">Batch-process Word and Excel files from the command line. One script, no build step, cross-platform.</p>
+<pre><code>docxbatch merge   a.docx b.docx -o all.docx
+docxbatch split   big.docx -o outdir
+docxbatch replace ./docs --find "Acme" --to "Globex" -o outdir
+docxbatch text    a.docx -o a.txt
+docxbatch csv     book.xlsx -o outdir</code></pre>
+<div class="cta"><a class="btn" href="https://github.com/fwqfwqe/docxbatch">Get docxbatch — MIT, free</a></div>
+<h2>Free commands</h2>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>merge</code></td><td>Concatenate .docx files, inserting page breaks</td></tr>
+<tr><td><code>split</code></td><td>Split a long document by Heading 1</td></tr>
+<tr><td><code>replace</code></td><td>Find/replace across body, tables, headers, footers — works across split runs</td></tr>
+<tr><td><code>text</code></td><td>Extract plain text including tables and headers/footers</td></tr>
+<tr><td><code>csv</code></td><td>Export every worksheet to UTF-8-BOM CSV</td></tr>
+</table>
+<h2>Pro commands</h2>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>mailmerge</code></td><td>Fill a Word template with Excel rows, one document per row</td></tr>
+<tr><td><code>xlsxmerge</code></td><td>Merge every worksheet of many .xlsx into one workbook</td></tr>
+<tr><td><code>normalize</code></td><td>Batch-set font, size and line spacing</td></tr>
+</table>
+<p>One-time 0.005 BNB / ETH. No subscription, no account. Verified on-chain by <code>--activate</code>.</p>
+<h2>Install</h2>
+<pre><code>pip install python-docx openpyxl
+# or, for a global docxbatch command:
+pip install git+https://github.com/fwqfwqe/docxbatch.git</code></pre>
+<h2>Guides</h2>
+<ul><li><a href="merge-docx-command-line.html">Merge multiple Word documents from the command line</a> — Concatenate dozens of .docx files into one, with page breaks inserted automatically — no Word required.</li><li><a href="split-docx-by-heading.html">Split a .docx by Heading 1</a> — Cut a long document into per-chapter files, named automatically from each heading.</li><li><a href="find-replace-docx-cross-run.html">Find and replace in .docx (even across formatting runs)</a> — Word&#x27;s own find/replace misses phrases split across runs. docxbatch joins the runs first, so it always matches.</li><li><a href="extract-text-from-docx.html">Extract plain text from .docx</a> — Turn .docx into plain text you can grep, diff, or feed to a script — tables and headers included.</li><li><a href="xlsx-to-csv-utf8-bom.html">Export .xlsx to CSV without mojibake</a> — One CSV per worksheet, encoded UTF-8-BOM so Excel on Windows opens it correctly.</li><li><a href="mail-merge-word-excel-python.html">Mail merge Word templates from Excel data</a> — One document per spreadsheet row — hundreds of contracts, notices or certificates in a minute.</li><li><a href="merge-multiple-xlsx-files.html">Merge multiple .xlsx files into one workbook</a> — Pull every worksheet from a pile of workbooks into a single file, with names de-duplicated.</li><li><a href="normalize-docx-font-spacing.html">Batch-set font, size and line spacing</a> — Rescue documents that went through too many hands — one command sets the style for a whole folder.</li><li><a href="batch-process-word-documents-python.html">Batch process Word documents with Python — without writing code</a> — python-docx is great, but every new task means another script. docxbatch wraps the common jobs as subcommands.</li><li><a href="office-automation-cli-cross-platform.html">A cross-platform office automation CLI</a> — Single file, zero config. Runs the same on Windows, macOS and Linux — and in CI.</li><li><a href="python-docx-replace-text-not-working.html">python-docx replace() is not working — and how to fix it</a> — The usual cause: your search string is split across runs. Here is why, and a tool that handles it.</li><li><a href="csv-chinese-garbled-excel.html">CSV opens as garbage in Excel — use UTF-8 BOM</a> — Plain UTF-8 CSV gets decoded as GBK by Excel on Windows. A three-byte BOM fixes it.</li></ul>
+<p><a href="faq.html">FAQ</a></p>
+<footer><a href="../">中文版</a> · <a href="https://github.com/fwqfwqe/docxbatch">Source on GitHub</a> · MIT License</footer>
+</div>
+</body>
+</html>

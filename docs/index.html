@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>docxbatch — 批量处理 Word / Excel 的命令行工具</title>
+<meta name="description" content="一个脚本解决办公室重复劳动：合并、拆分、批量替换、提取文本、表格导出、邮件合并。免费版开源，Pro 链上买断。">
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--fg:#e6e9ef;--dim:#9aa4b2;--acc:#4f8cff;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:56px 24px 96px}
+h1{font-size:44px;line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.sub{color:var(--dim);font-size:19px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+.btn{display:inline-block;padding:12px 22px;border-radius:9px;text-decoration:none;font-weight:600}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#cfd6e4}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:#1e2330;padding:2px 6px;border-radius:5px;color:#bcd2ff}
+h2{font-size:26px;margin:56px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--dim);font-size:14.5px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600}
+.addr{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:#11141b;border:1px solid var(--line);border-radius:8px;padding:10px 12px;word-break:break-all;margin:8px 0}
+.price{font-size:34px;font-weight:700;margin:0}
+.price small{font-size:15px;color:var(--dim);font-weight:400}
+ul{padding-left:20px;color:var(--dim)}
+li{margin:6px 0}
+.foot{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+a{color:var(--acc)}
+.tag{display:inline-block;background:#1c2a1f;color:var(--ok);border:1px solid #244a33;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>docxbatch</h1>
+  <p class="sub">批量处理 Word / Excel 的命令行工具。一个脚本，干掉办公室最烦的重复劳动。</p>
+  <div class="cta">
+    <a class="btn pri" href="https://github.com/fwqfwqe/docxbatch">下载 / 查看源码</a>
+    <a class="btn sec" href="#pro">解锁 Pro</a>
+  </div>
+
+  <pre><code>python docxbatch.py merge   a.docx b.docx -o all.docx
+python docxbatch.py split   big.docx -o outdir
+python docxbatch.py replace ./docs --find "甲方" --to "乙方"
+python docxbatch.py text    a.docx
+python docxbatch.py csv     book.xlsx -o outdir</code></pre>
+
+  <h2>免费版 <span class="tag">开源 MIT</span></h2>
+  <div class="grid">
+    <div class="card"><h3>merge 合并</h3><p>多个 docx 合成一个，自动插分页符。</p></div>
+    <div class="card"><h3>split 拆分</h3><p>按一级标题把长文档切成多个文件。</p></div>
+    <div class="card"><h3>replace 替换</h3><p>正文 / 表格 / 页眉页脚全覆盖，跨格式片段也能换。</p></div>
+    <div class="card"><h3>text 提取</h3><p>一键导出纯文本，含表格与页眉页脚。</p></div>
+    <div class="card"><h3>csv 导出</h3><p>xlsx 每表导出 CSV，UTF-8-BOM，Excel 双击不乱码。</p></div>
+    <div class="card"><h3>传目录就行</h3><p>所有命令支持直接丢目录，自动递归处理。</p></div>
+  </div>
+
+  <h2 id="pro">Pro 版 — 一次性买断</h2>
+  <p class="price">0.005 BNB / ETH <small>≈ 一次性，无订阅，无账号</small></p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>mailmerge 邮件合并</h3><p>Excel 数据表套打 Word 模板，<code>{{字段}}</code> 占位，一次生成上千份。</p></div>
+    <div class="card"><h3>xlsxmerge 表格合并</h3><p>把多个 xlsx 的所有工作表并进一个新文件。</p></div>
+    <div class="card"><h3>normalize 格式统一</h3><p>批量统一字体 / 字号 / 行距，救回格式混乱的文档。</p></div>
+  </div>
+
+  <h2>怎么付款</h2>
+  <p>用任意钱包转 <b>0.005 BNB</b>（BSC）或 <b>0.005 ETH</b>（Ethereum 主网）到下面地址：</p>
+  <div class="addr">0x4e517b847fb80986e656e32527eebc5fb73daf6b</div>
+  <p>也接受 BTC：</p>
+  <div class="addr">bc1q7uwx84uf474j8qfg7p77k6jpxyh05a5jng6vqy</div>
+  <p>付款后在本机执行，工具会直接查链上记录核验：</p>
+  <pre><code>python docxbatch.py --activate 0x你的交易哈希</code></pre>
+  <ul>
+    <li>核对收款地址、金额、区块确认状态，三项全过才写授权。</li>
+    <li>授权文件 <code>~/.docxbatch/license.json</code>，之后所有命令纯本地，不再联网。</li>
+    <li>不通过会明确告诉你原因，不会写半截授权。</li>
+  </ul>
+
+  <h2>安装</h2>
+  <pre><code>pip install python-docx openpyxl
+python docxbatch.py --status</code></pre>
+  <p>Python 3.8+，Windows / macOS / Linux 通用，单文件无构建步骤。</p>
+
+  <div class="foot">
+    源码与下载：<a href="https://github.com/fwqfwqe/docxbatch">github.com/fwqfwqe/docxbatch</a> · MIT License
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+_selftest/
+*.egg-info/
+.DS_Store
+Thumbs.db
